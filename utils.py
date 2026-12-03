@@ -1,3 +1,4 @@
+import readline
 import os
 import sys
 import torch
@@ -6,11 +7,11 @@ from transformers import Sam3Model, Sam3Processor
 from settings import MODEL_NAME
 
 def parse_args():
-    image_path = input("Path to input image: ").strip() or "tank.jpeg"
+    image_path = input("Path to input image (input.jpeg): ").strip() or "input.jpeg"
     if not image_path:
         print("No image path given.")
         sys.exit(1)
-    text_prompt = input('Object to segment (e.g. "tank"): ').strip() or "tank"
+    text_prompt = input('Object to segment (e.g. The woman): ').strip() or "The woman"
     if not text_prompt:
         print("No text prompt given.")
         sys.exit(1)

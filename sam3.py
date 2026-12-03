@@ -70,4 +70,5 @@ def main():
     print(f"Output saved to {run_dir}")
 
 if __name__ == "__main__":
+    print("This requires setting the HF token.")
     main()
