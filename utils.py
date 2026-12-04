@@ -6,8 +6,29 @@ from PIL import Image
 from transformers import Sam3Model, Sam3Processor
 from settings import MODEL_NAME
 
+IMAGE_DIR = os.path.dirname(os.path.abspath(__file__))
+IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png", ".webp")
+
+def list_images(image_dir):
+    if not os.path.isdir(image_dir):
+        return []
+    return sorted(f for f in os.listdir(image_dir) if f.lower().endswith(IMAGE_EXTENSIONS))
+
+def choose_image():
+    names = list_images(IMAGE_DIR)
+    if not names:
+        return input(f"No images found in {IMAGE_DIR}. Path to input image: ").strip()
+    print(f"Images in {IMAGE_DIR}:")
+    for number, name in enumerate(names, start=1):
+        print(f"  {number}. {name}")
+    while True:
+        answer = input(f"Pick an image (1): ").strip() or "1"
+        if answer.isdigit() and 1 <= int(answer) <= len(names):
+            return os.path.join(IMAGE_DIR, names[int(answer) - 1])
+        print("Invalid choice.")
+
 def parse_args():
-    image_path = input("Path to input image (input.jpeg): ").strip() or "input.jpeg"
+    image_path = choose_image()
     if not image_path:
         print("No image path given.")
         sys.exit(1)
