@@ -1,9 +1,7 @@
 import readline
 import os
 import sys
-import torch
 from PIL import Image
-from transformers import Sam3Model, Sam3Processor
 from settings import MODEL_NAME
 
 IMAGE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -39,11 +37,13 @@ def parse_args():
     return image_path, text_prompt
 
 def load_model():
-    device = "cuda" if torch.cuda.is_available() else "cpu"
     token = os.environ.get("HF_TOKEN")
     if not token:
         print("HF_TOKEN environment variable is not set.")
         sys.exit(1)
+    import torch
+    from transformers import Sam3Model, Sam3Processor
+    device = "cuda" if torch.cuda.is_available() else "cpu"
     model = Sam3Model.from_pretrained(MODEL_NAME, device_map=device, token=token)
     processor = Sam3Processor.from_pretrained(MODEL_NAME, token=token)
     return model, processor, device

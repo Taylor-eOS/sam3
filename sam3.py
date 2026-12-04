@@ -1,13 +1,11 @@
 import os
-import sys
-import torch
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-from transformers import Sam3Model, Sam3Processor
 from utils import parse_args, load_model, load_image
 from settings import DETECTION_THRESHOLD, MASK_THRESHOLD
 
 def run_segmentation(model, processor, device, image, text_prompt):
+    import torch
     inputs = processor(images=image, text=text_prompt, return_tensors="pt").to(device)
     with torch.no_grad():
         outputs = model(**inputs)
@@ -21,7 +19,7 @@ def run_segmentation(model, processor, device, image, text_prompt):
 
 def make_output_dir(image_path):
     base_name = os.path.splitext(os.path.basename(image_path))[0]
-    run_dir = base_name #os.path.join(OUTPUT_DIR, base_name)
+    run_dir = base_name
     os.makedirs(run_dir, exist_ok=True)
     return run_dir
 
