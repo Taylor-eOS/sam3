@@ -8,7 +8,6 @@ from settings import DETECTION_THRESHOLD, MASK_THRESHOLD
 
 INPUT_DIR = "input_images"
 OUTPUT_DIR = "parallax_layers"
-TEXT_PROMPT = input("Item to segment: ")
 IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png", ".webp")
 
 def get_sorted_image_paths(input_dir):
@@ -64,5 +63,9 @@ def process_folder(input_dir, output_dir, text_prompt):
         save_cutout(image, mask, output_path)
         print(f"[{index:03d}] {base_name}: saved (score {score:.2f})")
 
+def main():
+    text_prompt = input("Item to segment: ")
+    process_folder(INPUT_DIR, OUTPUT_DIR, text_prompt)
+
 if __name__ == "__main__":
-    process_folder(INPUT_DIR, OUTPUT_DIR, TEXT_PROMPT)
+    main()
